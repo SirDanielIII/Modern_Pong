@@ -2,6 +2,8 @@
 
 Two players share one keyboard. Get the ball past your opponent's paddle to score. **First to 7 wins.**
 
+[Download the Processing project](https://github.com/SirDanielIII/Modern_Pong/releases/download/v1.1/Modern_Pong-v1.1.zip) · [Download the web build](https://github.com/SirDanielIII/Modern_Pong/releases/download/v1.1/Modern_Pong-v1.1-web.zip)
+
 <img src="data/Pong%20Title%20Page.png" alt="Modern Pong title screen by Sir Daniel III" width="560">
 
 Daniel Zhuo (Sir Daniel III) built Modern Pong in Processing for Grade 10 Introduction to Computer Science (ICS2O1-01) in the 2019–2020 school year. The assignment called for a two-player game with adjustable speed, music, sound effects and a final scoreboard. This version adds power-ups that let you spend your charge on a bigger paddle or save it to teleport the ball.
@@ -13,6 +15,17 @@ Daniel Zhuo (Sir Daniel III) built Modern Pong in Processing for Grade 10 Introd
 3. Clone this repository or extract the ZIP into a folder named `Modern_Pong`. Keep all the `.pde` files and the `data/` folder together.
 4. Open [Modern_Pong.pde](Modern_Pong.pde) in Processing and click **Run**. The game opens in a 1600 × 900 window.
 5. Press any key at the title screen, then click **Play Game**. The first serve follows a three-second countdown.
+
+## Embed on a website
+
+Extract the web ZIP into a static directory such as `/games/modern-pong/`. Keep `index.html` and the `data/` folder together. Serve the files over HTTP or HTTPS with `.wasm` as `application/wasm` and `.mjs` as JavaScript.
+
+```html
+<iframe src="/games/modern-pong/" title="Modern Pong" allow="autoplay"
+        style="display:block;width:100%;aspect-ratio:16/9;border:0"></iframe>
+```
+
+Click inside the game to focus the keyboard and enable audio. The browser build pauses a live rally when it loses focus. To rebuild from the Processing tabs, see the [web build instructions](https://github.com/SirDanielIII/Modern_Pong/blob/v1.1/web/README.md).
 
 ## Controls
 

@@ -1,0 +1,5 @@
+/.idea/
+/releases/
+/web/.build/
+/web/dist/
+/web/__pycache__/
