@@ -40,6 +40,7 @@ public class CollisionTest extends Modern_Pong {
 
   // Draw the game loop without graphics or music.
   public void redrawGameField() {}
+  public void drawInstructions() {}
   int ballDraws;
   public void castNewBall() { ballDraws++; }
   public void battleUI() {}

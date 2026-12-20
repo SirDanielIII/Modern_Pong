@@ -65,14 +65,17 @@ public class PauseMenuTest extends Modern_Pong {
 
   void checkPointPause() {
     ballX = 1479;
+    ballY = 700;
     ballSpeedX = 14;
+    ballSpeedY = 0;
     frame(0, 0, false);
     int remaining = scoreFramesLeft, message = P1message;
     if (remaining != 89 || P1score != 1) throw new AssertionError("Expected a point");
     int serveX = padRightX - padBorder - BALLdiam/2, serveY = padRightY + padHr/2;
     float goalX = ballX, goalY = ballY;
-    if (g.get(Math.round(goalX), Math.round(goalY)) != 0xffffffff)
-      throw new AssertionError("Outgoing ball disappeared on goal");
+    int behindPanel = g.get(Math.round(goalX), Math.round(goalY));
+    if (behindPanel == 0xffffffff || behindPanel == g.get(Math.round(goalX), 750))
+      throw new AssertionError("Outgoing ball should show through the translucent panel");
     int background = g.get(serveX, serveY);
     if (background == 0xffffffff) throw new AssertionError("Next serve visible during score message");
     keys[4] = true;
@@ -93,6 +96,8 @@ public class PauseMenuTest extends Modern_Pong {
     if (g.get(serveX, serveY) != background) throw new AssertionError("Serve flashed on resume");
     frame(800, 400, false);
     if (ballX <= goalX) throw new AssertionError("Scored ball did not continue on resume");
+    if (g.get(Math.round(ballX), Math.round(ballY)) != 0xffffff00)
+      throw new AssertionError("Outgoing ball covered the yellow power bar");
     if (pause || scoreFramesLeft != remaining - 1 || P1score != 1 ||
         ((CollisionTest.Sound)ScoreSound).count != 1)
       throw new AssertionError("Point repeated or timer failed to resume");

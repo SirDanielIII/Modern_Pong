@@ -1,10 +1,10 @@
 void drawCourt(boolean resuming) {
   textAlign(CENTER, CENTER);
   redrawGameField();
-  battleUI();
-  // Keep the outgoing ball visible as it crosses the power bars.
   if (ballOnScreen()) castNewBall();
+  battleUI();
   textAlign(CENTER, CENTER);
+  drawInstructions();
   if (resuming) {
     fill(255);
     textSize(100);
@@ -36,8 +36,9 @@ void redrawGameField() {
   ////Player 2 (Right)
   fill(50, 50, 255);
   rect(padRightX, padRightY, padW, padHr);
+}
 
-  //Some Instructions
+void drawInstructions() {
   textSize(20);
   fill(255, 50);
   text("Press 'Space Bar' To Pause The Game", 800, 880);
