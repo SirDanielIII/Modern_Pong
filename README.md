@@ -1,61 +1,67 @@
-# Modern Pong v1.1
+# Modern Pong
 
-Two players share one keyboard. Get the ball past your opponent's paddle to score. **First to 7 wins.**
+My take on *Pong* for Grade 10 Introduction to Computer Science (ICS2O1-01, **2019–2020**). I made it in Processing for two people sharing one keyboard.
 
-[Download the Processing project](https://github.com/SirDanielIII/Modern_Pong/releases/download/v1.1/Modern_Pong-v1.1.zip) · [Download the web build](https://github.com/SirDanielIII/Modern_Pong/releases/download/v1.1/Modern_Pong-v1.1-web.zip)
+(Apparently Grade 10 me thought the one thing Pong was missing was Communism Mode.)
 
-<img src="data/Pong%20Title%20Page.png" alt="Modern Pong title screen by Sir Daniel III" width="560">
+<p align="center">
+  <img src="docs/title-screen.png" width="680" alt="Modern Pong title screen with Play Game, Controls and Settings buttons against a purple and red sky">
+</p>
 
-Daniel Zhuo (Sir Daniel III) built Modern Pong in Processing for Grade 10 Introduction to Computer Science (ICS2O1-01) in the 2019–2020 school year. The assignment called for a two-player game with adjustable speed, music, sound effects and a final scoreboard. This version adds power-ups that let you spend your charge on a bigger paddle or save it to teleport the ball.
+## How to play
 
-## Run the game
+Press any key, then use the mouse to pick **Play Game**. After a three-second countdown, get the ball past the other player's paddle. **First to 7 wins.**
 
-1. Install [Processing](https://processing.org/download) and select **Java** mode.
-2. Open Processing's library manager, search for **Minim** and install it for audio playback.
-3. Clone this repository or extract the ZIP into a folder named `Modern_Pong`. Keep all the `.pde` files and the `data/` folder together.
-4. Open [Modern_Pong.pde](Modern_Pong.pde) in Processing and click **Run**. The game opens in a 1600 × 900 window.
-5. Press any key at the title screen, then click **Play Game**. The first serve follows a three-second countdown.
-
-## Embed on a website
-
-Extract the web ZIP into a static directory such as `/games/modern-pong/`. Keep `index.html` and the `data/` folder together. Serve the files over HTTP or HTTPS with `.wasm` as `application/wasm` and `.mjs` as JavaScript.
-
-```html
-<iframe src="/games/modern-pong/" title="Modern Pong" allow="autoplay"
-        style="display:block;width:100%;aspect-ratio:16/9;border:0"></iframe>
-```
-
-Click inside the game to focus the keyboard and enable audio. The browser build pauses a live rally when it loses focus. To rebuild from the Processing tabs, see the [web build instructions](https://github.com/SirDanielIII/Modern_Pong/blob/v1.1/web/README.md).
-
-## Controls
-
-| Action | Player 1 · Left (red) | Player 2 · Right (blue) |
-| --- | :---: | :---: |
-| Move up | W | ↑ |
-| Move down | S | ↓ |
+| Action | Player 1 (left) | Player 2 (right) |
+| --- | --- | --- |
+| Move up / down | W / S | ↑ / ↓ |
 | Attack | D | ← |
 | Defend | A | → |
+| Pause | Space | Space |
 
-Hit near the centre of your paddle for a straight return. Aim closer to the top or bottom for a steeper shot. A ball that lands on the narrow top or bottom edge bounces vertically and can still get past you.
+Hit near the centre of your paddle for a straight return or closer to either end for a steeper shot.
 
-Press **Space** to pause. Use the mouse to select **Return To Game**, view the controls, change settings or quit to the main menu.
+Once your power bar passes the yellow line, hold **Defend** to make your paddle taller and faster. Let the bar fill to the green line and you can spend it all on **Attack** to teleport the ball to a random height.
 
-## Power-ups
-
-Each player has a power bar that fills during play. Watch the markers on your side of the court.
-
-- **Yellow — Defend.** Once the bar passes yellow, hold Defend to make your paddle taller and faster. This drains the bar.
-- **Green — Attack.** When the bar fills, press Attack to teleport the ball to a random height without changing its horizontal position. This empties the bar.
-
-## Match settings
-
-Open **Settings** from the main menu or while paused. **Normal Mode** starts with power-ups enabled. For a faster match, try **God Mode**, which speeds up the ball and both paddles and makes defence use less power. You can also disable power-ups in either mode.
-
-Choose from four soundtracks — **Modern Pong**, **Epic Soundtrack**, **Meme Soundtrack** and **Communism Mode**. The soundtrack also changes how the ball looks.
+Open **Settings** from the main menu or while paused to pick one of four soundtracks, turn off power-ups or switch from **Normal Mode** to **God Mode**. God Mode speeds up the ball and both paddles and makes defence use less power.
 
 <details>
-<summary>Secret from the original assignment</summary>
+<summary>The assignment let us hide one cheat</summary>
 
-The rubric allowed one hidden cheat per match. While the scores are different, press <kbd>C</kbd> or <kbd>/</kbd> to bring the trailing player level with the leader. Both players share that one use.
+Press <kbd>C</kbd> or <kbd>/</kbd> while the scores are different to bring the losing player level with the leader. The two of you share one use per match.
 
 </details>
+
+## Embed the game on a website
+
+The web build runs the Processing game logic in WebAssembly. The 1600 × 900 court scales to fit the iframe. Click inside the game to enable sound and keyboard input. If the game loses focus during a rally, it pauses automatically.
+
+Extract the [v1.1 web ZIP](https://github.com/SirDanielIII/Modern_Pong/releases/download/v1.1/Modern_Pong-v1.1-web.zip) into `/games/modern-pong/` on your site, or copy the contents of `web/dist/` there after building locally. Keep `index.html` at the root of that folder alongside `data/`. Serve `.wasm` as `application/wasm` and both `.js` and `.mjs` as JavaScript.
+
+```html
+<iframe
+  title="Modern Pong"
+  src="/games/modern-pong/"
+  allow="autoplay"
+  style="display:block;width:100%;aspect-ratio:16/9;border:0">
+</iframe>
+```
+
+### Build and preview
+
+Clone this repository or extract the [v1.1 source code](https://github.com/SirDanielIII/Modern_Pong/archive/refs/tags/v1.1.zip) to get the web build scripts. With Python 3 installed and the Emscripten SDK activated, run these commands from the project folder.
+
+```powershell
+python web/build.py
+python -m http.server 8759 --bind 127.0.0.1 --directory web
+```
+
+Open the [iframe preview](http://127.0.0.1:8759/preview.html) or the [standalone game](http://127.0.0.1:8759/dist/). With Node.js installed, run `node web/test.mjs` in a second terminal to check the assets, menus, two-player controls, pause, scoring and rematch.
+
+## Run the Processing game (v1.1)
+
+1. Extract the [v1.1 Processing project](https://github.com/SirDanielIII/Modern_Pong/releases/download/v1.1/Modern_Pong-v1.1.zip) or use the sketch on `master`. Keep the `.pde` files and the `data/` folder together in `Modern_Pong/`.
+2. Open [Processing](https://processing.org/download) **3.5.4** in Java mode. Go to **Sketch → Import Library → Add Library…** and install **Minim** for audio.
+3. Open [Modern_Pong.pde](Modern_Pong.pde) and press **Run**. The game opens in a 1600 × 900 window.
+
+The [original v1.01 project](https://github.com/SirDanielIII/Modern_Pong/releases/tag/v1.01) is also available if you want to play the version I made in Grade 10.

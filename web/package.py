@@ -24,7 +24,8 @@ def package(name, base, paths, prefix=""):
     print(f"Verified {target.name}: {len(entries)} files, {target.stat().st_size:,} bytes")
 
 
-project = [*ROOT.glob("*.pde"), ROOT / "README.md", *(ROOT / "data").glob("*.*")]
+project = [*ROOT.glob("*.pde"), ROOT / "README.md", ROOT / "docs/title-screen.png",
+           *(ROOT / "data").glob("*.*")]
 package("Modern_Pong-v1.1.zip", ROOT, project, "Modern_Pong/")
 site = [DIST / name for name in ("index.html", "assets.json", "browser.js", "graphics.js",
                                   "audio.js", "pong.mjs", "pong.wasm")]
