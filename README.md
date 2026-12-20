@@ -1,8 +1,8 @@
 # Modern Pong
 
-My take on *Pong* for Grade 10 Introduction to Computer Science (ICS2O1-01, **2019–2020**). I made it in Processing for two people sharing one keyboard.
+My take on *Pong* for Grade 10 Introduction to Computer Science (ICS2O1-01, 2019–2020). I made it in Processing for two people sharing one keyboard.
 
-(Apparently Grade 10 me thought the one thing Pong was missing was Communism Mode.)
+(P.S. There is a button that activates "Communism" in this game 😭).
 
 <p align="center">
   <img src="docs/title-screen.png" width="680" alt="Modern Pong title screen with Play Game, Controls and Settings buttons against a purple and red sky">
@@ -24,13 +24,6 @@ Hit near the centre of your paddle for a straight return or closer to either end
 Once your power bar passes the yellow line, hold **Defend** to make your paddle taller and faster. Let the bar fill to the green line and you can spend it all on **Attack** to teleport the ball to a random height.
 
 Open **Settings** from the main menu or while paused to pick one of four soundtracks, turn off power-ups or switch from **Normal Mode** to **God Mode**. God Mode speeds up the ball and both paddles and makes defence use less power.
-
-<details>
-<summary>The assignment let us hide one cheat</summary>
-
-Press <kbd>C</kbd> or <kbd>/</kbd> while the scores are different to bring the losing player level with the leader. The two of you share one use per match.
-
-</details>
 
 ## Embed the game on a website
 
