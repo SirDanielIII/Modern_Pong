@@ -1,4 +1,4 @@
-void Settings() {
+void Settings(boolean clicked) {
   clear();
   //Setup
   image(Mback, 0, 0);
@@ -20,7 +20,7 @@ void Settings() {
   noFill();
   if (mouseX >= 20 && mouseX <= 95 && mouseY <= 75 && mouseY >= 20) {
     stroke(100, 255, 255);
-    if (mousePressed == true) {
+    if (clicked) {
       click.trigger();
       if (pause == false) {
         state = 2;
@@ -31,7 +31,7 @@ void Settings() {
     noStroke();
   }
   //----------------------------------------------------------------------------------------------------------------------
-  selection(); //For Music Options
+  selection(clicked); //For Music Options
   //----------------------------------------------------------------------------------------------------------------------
   fill(255);
   textSize(60);
@@ -49,7 +49,7 @@ void Settings() {
     stroke(0, 255, 100);
     rect(750, 300, 800, 350);
     noStroke();
-    if (mousePressed == true) {
+    if (clicked) {
       GodMode = false;
     }
   }
@@ -70,7 +70,7 @@ void Settings() {
     stroke(255, 0, 0);
     rect(750, 400, 800, 450);
     noStroke();
-    if (mousePressed == true) {
+    if (clicked) {
       GodMode = true;
     }
   }
@@ -90,7 +90,7 @@ void Settings() {
     stroke(0, 255, 255);
     rect(750, 500, 800, 550);
     noStroke();
-    if (mousePressed == true) {
+    if (clicked) {
       PowerUpsEnable = true;
     }
   }
@@ -109,7 +109,7 @@ void Settings() {
     stroke(0, 255, 255);
     rect(750, 600, 800, 650);
     noStroke();
-    if (mousePressed == true) {
+    if (clicked) {
       PowerUpsEnable = false;
     }
   }

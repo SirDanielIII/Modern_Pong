@@ -1,4 +1,4 @@
-void selection() {
+void selection(boolean clicked) {
   textAlign(LEFT, LEFT);
   ////Button UI
   fill(255);
@@ -26,7 +26,7 @@ void selection() {
     stroke(100, 255, 255);
     rect(200, 300, 250, 350);
     noStroke();
-    if (mousePressed == true) {
+    if (clicked) {
       CurrentSong = 1;
     }
   }
@@ -35,7 +35,7 @@ void selection() {
     stroke(100, 255, 255);
     rect(200, 400, 250, 450);
     noStroke();
-    if (mousePressed == true) {
+    if (clicked) {
       CurrentSong = 2;
     }
   }
@@ -44,7 +44,7 @@ void selection() {
     stroke(100, 255, 255);
     rect(200, 500, 250, 550);
     noStroke();
-    if (mousePressed == true) {
+    if (clicked) {
       CurrentSong = 3;
     }
   }
@@ -53,7 +53,7 @@ void selection() {
     stroke(255, 225, 0);
     rect(200, 600, 250, 650);
     noStroke();
-    if (mousePressed == true) {
+    if (clicked) {
       CurrentSong = 4;
     }
   }

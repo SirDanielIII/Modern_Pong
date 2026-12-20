@@ -55,6 +55,7 @@ PImage CommunistBall; //Communism Mode
 PImage Kratos;
 //Buttons Setup
 boolean[] keys;
+boolean mouseWasPressed;
 
 //Custom Font
 PFont RetroFont;
@@ -195,6 +196,10 @@ void setup() {
 }
 //----------------------------------------------------------------------------------------------------------------------
 void draw() {
+  // The pause menu's Settings button overlaps Disable Power Ups on the next screen.
+  boolean settingsClick = state == 4 && mousePressed && !mouseWasPressed;
+  mouseWasPressed = mousePressed;
+
   //Screen States
   ////Start Screen
   if (state == 1) {
@@ -219,7 +224,7 @@ void draw() {
   ////Settings
   if (state == 4) { 
     clear();
-    Settings();
+    Settings(settingsClick);
     soundtrack();
   }
   //---------------------------------------------------------------------------------------------------------------------
