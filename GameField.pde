@@ -1,3 +1,21 @@
+void drawCourt(boolean resuming) {
+  textAlign(CENTER, CENTER);
+  redrawGameField();
+  castNewBall();
+  battleUI();
+  textAlign(CENTER, CENTER);
+  if (resuming) {
+    fill(255);
+    textSize(100);
+    text("Get Ready", 800, 150);
+  } else if (time > 0) {
+    fill(255);
+    textSize(150);
+    text(time, 800, 200);
+  }
+  drawScore();
+}
+
 void redrawGameField() {
   clear();
   //Background Image

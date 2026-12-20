@@ -85,9 +85,7 @@ int P1message = 0; //For Picking Score Messages - Player 1
 int P2message = 0; //For Picking Score Messages - Player 2
 boolean P1text = false; //Does The Player 1 Message Show Up?
 boolean P2text = false; //Does The Player 2 Message Show Up?
-////2 Second Loop Timer --> +1 x 60 = 1 Second
-int P1i = 0;
-int P2i = 0;
+int scoreFramesLeft = 0;
 
 ////Deciding Which Player Wins
 boolean P1win = false;
@@ -122,13 +120,10 @@ float ballSpeedY = NYdown;
 boolean cheat = true; //Allows A Cheat To Be Used Once In A Game
 boolean GodMode = false; //God Mode Is Off By Default
 ////Power Up Bars
+final int FULL_POWER = 450; // Bar tops move up the screen as they charge.
 float PowerBarL = 650; //This Is Used To Grow The Power Bar
 float PowerBarR = 650;
 ////Powerups
-boolean Lpowerup = false; //Used To Activate Left Powerup
-boolean Rpowerup = false; //Used To Activate Right Powerup
-boolean Lattackdone = true; //Used To Deactivate Left Attack Powerup
-boolean Rattackdone = true; //Used To Deactivate Right Attack Powerup
 boolean Ldefencedone = true; //Used To Deactivate Left Defence Powerup
 boolean Rdefencedone = true; //Used To Deactivate Right Attack Powerup
 ////Deactivating Powerups
@@ -196,8 +191,8 @@ void setup() {
 }
 //----------------------------------------------------------------------------------------------------------------------
 void draw() {
-  // The pause menu's Settings button overlaps Disable Power Ups on the next screen.
-  boolean settingsClick = state == 4 && mousePressed && !mouseWasPressed;
+  // A held click belongs only to the screen where it started.
+  int clickedScreen = mousePressed && !mouseWasPressed ? state : 0;
   mouseWasPressed = mousePressed;
 
   //Screen States
@@ -212,7 +207,7 @@ void draw() {
   ////Main Menu
   if (state == 2) { 
     timer = millis(); //Activate Timer For When You Start The Game
-    MainMenu();
+    MainMenu(clickedScreen == 2);
     soundtrack();
   }
   ////How To Play
@@ -224,53 +219,36 @@ void draw() {
   ////Settings
   if (state == 4) { 
     clear();
-    Settings(settingsClick);
+    Settings(clickedScreen == 4);
     soundtrack();
   }
   //---------------------------------------------------------------------------------------------------------------------
   ////Playing The Game
   if (state == 5) {
-    if (P1text == false && P2text == false) { //If There's No Score Message Do This
+    if (keys[4]) pause = true;
+    if (!pause && scoreFramesLeft == 0) {
       if (time > 0) time = duration - (millis() - timer)/1000;
-      if (time <= 0 && !pause) updateRally();
-
-      redrawGameField(); //Drawing The Field
-      castNewBall(); //Cast The Ball
-      battleUI(); //Battle UI Template Overlay
-
-      //Timer To Start Game
-      if (time > 0) { //Doesn't Let Anything Run When Timer Is Still Counting Down
-        fill(255);
-        textSize(150);
-        textAlign(CENTER, CENTER);
-        text(time, 800, 200); //Shows Countdown On Screen
-      }
-      soundtrack();
-    }
-
-    //Scoring + Messages
-    Scoring();
-    ////Timer After Scoring
-    if (P1text == true) {
-      if (P1i < 90) P1i++;
-      if (P1i == 90) {
-        P1text = false; 
-        P1i = 0;
+      if (time <= 0) {
+        updateRally();
+        checkForPoint();
       }
     }
-    if (P2text == true) {
-      if (P2i < 90) P2i++;    
-      if (P2i == 90) {
-        P2text = false; 
-        P2i = 0;
+
+    // Always paint a fresh court underneath the translucent pause menu.
+    soundtrack();
+    drawCourt(false);
+    if (!pause && scoreFramesLeft > 0) {
+      scoreFramesLeft--;
+      if (scoreFramesLeft == 0) {
+        P1text = false;
+        P2text = false;
       }
-    } 
+    }
     //For Returning Back Into The Game
     if (Ppause == true) {
       delay(1000); //The Delay (1 Second)
       Ppause = false; //Resets It
     }
-    if (keys[4]) pause = true; //Brings Up Pause Menu
     if (pause == true) {
       pause();
     }
@@ -279,7 +257,7 @@ void draw() {
   if (state == 6) { //End Screen
     clear();
     soundtrack();
-    gameEnd();
+    gameEnd(clickedScreen == 6);
   }
 }
 //---------------------------------------------------------------------------------------------------------------------

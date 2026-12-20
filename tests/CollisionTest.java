@@ -44,7 +44,7 @@ public class CollisionTest extends Modern_Pong {
   public void battleUI() {}
   public void soundtrack() {}
   public void pause() {}
-  public void gameEnd() {}
+  public void gameEnd(boolean clicked) {}
   public void clear() {}
   public void colorMode(int mode) {}
   public void fill(int c) {}
@@ -68,7 +68,7 @@ public class CollisionTest extends Modern_Pong {
     keys = new boolean[10];
     time = 0; state = 5; pause = P1text = P2text = false;
     P1win = P2win = false;
-    P1score = P2score = P1i = P2i = 0;
+    P1score = P2score = scoreFramesLeft = 0;
   }
 
   void contacts(int side) {
@@ -161,10 +161,23 @@ public class CollisionTest extends Modern_Pong {
     draw();
     check(padHl == padHr, "disabled defence");
     PowerUpsEnable = true;
-    keys[8] = false;
-    keys[6] = Lpowerup = true;
-    draw();
-    check(!Lpowerup && PowerBarL > 890 && ballY >= 20 && ballY <= 880, "attack");
+    // Draining either full bar must cancel attack until that bar recharges.
+    for (int player = 0; player < 2; player++) {
+      setShot(800, 450, 2, 1);
+      Sound teleport = (Sound)EnderPearl;
+      int count = teleport.count;
+      PowerBarL = PowerBarR = FULL_POWER;
+      keys[8 + player] = true;
+      draw();
+      keys[8 + player] = false;
+      keys[6 + player] = true;
+      draw();
+      check(teleport.count == count, "attack after defence");
+      check(attackReady(player == 0 ? PowerBarR : PowerBarL), "other player still charged");
+      for (int i = 0; i < 16; i++) draw();
+      check(teleport.count == count + 1 && ballY >= 20 && ballY <= 880, "attack on recharge");
+      check(!attackReady(player == 0 ? PowerBarL : PowerBarR), "spent attack");
+    }
     setShot(203, 450, -2, 1);
     updateRally();
     check(ballX >= 225 && ballSpeedX > 0, "teleport inside front");

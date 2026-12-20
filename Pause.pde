@@ -23,15 +23,9 @@ void pause() {
     fill(50);
     if (mousePressed == true) {
       pause = false;
-      clear();
       click.trigger();
       state = 5;
-      redrawGameField();
-      battleUI();
-      castNewBall();
-      Scoring();
-      fill(255);
-      text("Get Ready", 800, 150);
+      drawCourt(true);
       Ppause = true; //For The Delay After Returning To The Game
     }
   }

@@ -1,11 +1,7 @@
-void MainMenu () {
+void MainMenu(boolean clicked) {
   //Resetting Cheats
   PowerBarL = 650;
   PowerBarR = 650;
-  Lpowerup = false;
-  Rpowerup = false;
-  Lattackdone = true;
-  Rattackdone = true;
   Ldefencedone = true;
   Rdefencedone = true;
   P1win = false;
@@ -27,7 +23,7 @@ void MainMenu () {
   if (mouseX >= 100 && mouseX <= 600 && mouseY >= 500 && mouseY <=600) { //Button For How To Play
     fill(150, 100);
     rect(100, 500, 600, 600);
-    if (mousePressed == true) {
+    if (clicked) {
       click.trigger();
       clear();
       state = 3;
@@ -37,7 +33,7 @@ void MainMenu () {
   if (mouseX >= 100 && mouseX <= 600 && mouseY >= 700 && mouseY <=800) { //Button For Options
     fill(150, 100);
     rect(100, 700, 600, 800);
-    if (mousePressed == true) {
+    if (clicked) {
       click.trigger();
       clear();
       state = 4;
@@ -47,7 +43,7 @@ void MainMenu () {
   if (mouseX >= 100 && mouseX <= 600 && mouseY >= 300 && mouseY <=400) { //Button For Play Game
     fill(150, 100);
     rect(100, 300, 600, 400);
-    if (mousePressed == true) {
+    if (clicked) {
       //Resets Everything When You Start A Game
       P1score = 0;
       P2score = 0;
@@ -62,6 +58,7 @@ void MainMenu () {
       time = 3;
       P1text = false;
       P2text = false;
+      scoreFramesLeft = 0;
       state = 5;
     }
   }

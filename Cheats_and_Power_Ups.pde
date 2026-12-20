@@ -1,3 +1,7 @@
+boolean attackReady(float bar) {
+  return PowerUpsEnable && bar <= FULL_POWER;
+}
+
 void CheatsPowerUps() {
   ////Cheat - COMMUNISM - Makes Both Team's Points The Same (Can Be Used To Your Advantage)
   if (cheat == true) {
@@ -20,30 +24,16 @@ void CheatsPowerUps() {
   if (PowerUpsEnable == true) { //Enables Powerups (On By Default)
     //Attacking Powerup
     ////Left Side (d/D)
-    if (Lpowerup == true) {
-      if (keys[6]) {
-        ballY = int(random(20, 880)); //Teleports Ball At A Random Y Coordinate
-        Lattackdone = false;
-        EnderPearl.trigger();
-        if (Lattackdone == false) {
-          PowerBarL = 894; //Reset Power Bar
-          Lpowerup = false; //Powerup Disabled
-          Lattackdone = true; //Attack Is Finished
-        }
-      }
+    if (keys[6] && attackReady(PowerBarL)) {
+      ballY = int(random(20, 880));
+      EnderPearl.trigger();
+      PowerBarL = 894;
     }
     ////Right Side (Left Arrow)
-    if (Rpowerup == true) {
-      if (keys[7]) {
-        ballY = int(random(20, 880)); //Teleports Ball At A Random Y Coordinate
-        Rattackdone = false;
-        EnderPearl.trigger();
-        if (Rattackdone == false) {
-          PowerBarR = 894; //Reset Power Bar
-          Rpowerup = false; //Powerup Disabled
-          Rattackdone = true; //Attack Is Finished
-        }
-      }
+    if (keys[7] && attackReady(PowerBarR)) {
+      ballY = int(random(20, 880));
+      EnderPearl.trigger();
+      PowerBarR = 894;
     }
     //----------------------------------------------------------------------------------------------------------------------
     //Defence Powerup

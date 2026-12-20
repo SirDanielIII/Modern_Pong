@@ -13,8 +13,8 @@ void updateRally() {
   player1();
   player2();
   if (PowerUpsEnable) {
-    PowerBarL = max(450, PowerBarL - 0.25);
-    PowerBarR = max(450, PowerBarR - 0.25);
+    PowerBarL = max(FULL_POWER, PowerBarL - 0.25);
+    PowerBarR = max(FULL_POWER, PowerBarR - 0.25);
   }
 
   // Preserve the aim of the last shot even when changing modes while paused.

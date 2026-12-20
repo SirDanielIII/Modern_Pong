@@ -1,4 +1,4 @@
-void gameEnd() {
+void gameEnd(boolean clicked) {
   textFont(RetroFont);
   clear();
   image(GameOver, 0, 0); //Background Image
@@ -27,11 +27,12 @@ void gameEnd() {
   stroke(255);
   strokeWeight(5);
   noFill();
-  rect(550, 675, 1050, 775);
-  if (mouseX >= 550 && mouseX <= 825 && mouseY >= 675 && mouseY <= 775) {
+  int left = 550, right = 1050, top = 675, bottom = 775;
+  rect(left, top, right, bottom);
+  if (mouseX >= left && mouseX <= right && mouseY >= top && mouseY <= bottom) {
     fill(150, 100);
-    rect(550, 675, 1050, 775);
-    if (mousePressed == true) {
+    rect(left, top, right, bottom);
+    if (clicked) {
       click.trigger();
       state = 2;   
       clear();
