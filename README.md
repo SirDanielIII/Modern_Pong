@@ -10,7 +10,7 @@ My take on *Pong* for Grade 10 Introduction to Computer Science (ICS2O1-01, 2019
 
 ## How to play
 
-Press any key, then use the mouse to pick **Play Game**. After a three-second countdown, get the ball past the other player's paddle. **First to 7 wins.**
+The web version opens directly at the main menu. In Processing, press any key to reach it. Click **Play Game**. After a three-second countdown, get the ball past the other player's paddle. **First to 7 wins.**
 
 | Action | Player 1 (left) | Player 2 (right) |
 | --- | --- | --- |

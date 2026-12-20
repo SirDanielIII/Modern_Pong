@@ -5,6 +5,8 @@ import createGame from './dist/pong.mjs';
 
 const read = path => readFileSync(new URL(path, import.meta.url));
 const files = JSON.parse(read('dist/assets.json'));
+assert.ok(!files.includes('Windows XP - Startup.wav'));
+assert.doesNotMatch(read('dist/index.html').toString(), /Loading Modern Pong|press any key/i);
 const images = files.map(file => {
   const data = read('dist/data/' + file);
   assert.ok(data.equals(read('../data/' + file)), 'Mismatched asset: ' + file);
@@ -21,22 +23,26 @@ const game = await createGame({
     id(name) { assert.ok(files.includes(name), name); return files.indexOf(name); },
     sound(id, action) { if (action === 'trigger') sounds.push(files[id]); return false; },
     box(x, y, w) { if (w === 20 && (x === 180 || x === 1400)) paddles.push(y); },
-    label(text) { labels.push(text); },
+    label(text, x, y, font) {
+      assert.equal(files[font], 'Arcadepix-48.vlw');
+      labels.push(text);
+    },
     sprite() {}, circle() {}, line() {},
   },
 });
 let tick = 0;
 function frame(x = 0, y = 0, pressed = false) {
   labels.length = paddles.length = 0;
-  return game._frame(Math.round(tick++ * 1000 / 60), x, y, pressed, false);
+  return game._frame(Math.round(tick++ * 1000 / 60), x, y, pressed);
 }
 function click(x, y, expected) {
   assert.equal(frame(x, y, true), expected);
   assert.equal(frame(), expected);
 }
 game._setupGame();
-assert.equal(frame(), 1);
-click(350, 350, 2); // First click must not open Play through the title.
+assert.equal(frame(), 2);
+assert.deepEqual(labels, ['Play Game', 'Controls', 'Settings']);
+assert.deepEqual(sounds, []);
 click(350, 550, 3);
 click(50, 50, 2);
 click(350, 750, 4);

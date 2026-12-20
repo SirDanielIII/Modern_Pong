@@ -8,17 +8,15 @@
   <style>
     html, body { margin: 0; height: 100%; background: #05030a; color: white }
     body { display: grid; place-items: center; overflow: hidden }
-    canvas, #status { grid-area: 1 / 1; width: min(100vw, 177.77778vh); aspect-ratio: 16 / 9 }
-    canvas { display: block; outline: none; touch-action: none; user-select: none }
-    #status { display: grid; place-items: center; background: url("data/Pong%20Title%20Page.png") center / cover;
-      font: bold clamp(12px, 2vw, 30px) monospace; text-align: center }
-    #status span { background: #090411df; padding: .75em 1em }
+    canvas { display: block; width: min(100vw, 177.77778vh); aspect-ratio: 16 / 9;
+      outline: none; touch-action: none; user-select: none }
+    #error { position: absolute; font: bold clamp(12px, 2vw, 30px) monospace; text-align: center }
   </style>
 </head>
 <body>
-  <canvas id="game" width="1600" height="900" tabindex="0" aria-label="Modern Pong. Click or press any key to start."
+  <canvas id="game" width="1600" height="900" tabindex="0" aria-label="Modern Pong"
     aria-description="Two players. W and S or up and down to move. D or left to attack. A or right to defend. Space to pause."></canvas>
-  <div id="status" role="status"><span>Loading Modern Pong…</span></div>
+  <div id="error" role="alert"></div>
   <script type="module" src="browser.js"></script>
 </body>
 </html>

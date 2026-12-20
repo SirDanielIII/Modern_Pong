@@ -48,5 +48,5 @@ export function audio(files) {
         break;
     }
   }
-  return { unlock, sound, suspend: () => context?.suspend() };
+  return { unlock, sound, suspend: () => context?.suspend(), resume: () => context?.resume() };
 }

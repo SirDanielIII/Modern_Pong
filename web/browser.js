@@ -3,7 +3,6 @@ import { graphics } from './graphics.js';
 import { audio } from './audio.js';
 
 const canvas = document.querySelector('#game');
-const status = document.querySelector('#status');
 
 async function start() {
   const files = await (await fetch('assets.json')).json();
@@ -17,15 +16,14 @@ async function start() {
   };
   const game = await createPong({ host });
   game._setupGame();
-  status.remove();
 
-  const screens = ['', 'Welcome', 'Main menu', 'Controls', 'Settings', 'Playing', 'Game over', 'Paused'];
+  const screens = ['', '', 'Main menu', 'Controls', 'Settings', 'Playing', 'Game over', 'Paused'];
   const controls = {
     KeyW: 87, KeyS: 83, KeyA: 65, KeyD: 68, KeyC: 67, Slash: 47, Space: 32,
     ArrowLeft: 37, ArrowUp: 38, ArrowRight: 39, ArrowDown: 40,
   };
   const keys = new Set(), released = new Set();
-  let x = 0, y = 0, click = false, anyKey = false;
+  let x = 0, y = 0, click = false;
   let screen = 0;
 
   // Preserve presses that begin and end between animation frames.
@@ -34,9 +32,8 @@ async function start() {
     event.preventDefault();
     if (event.repeat) return;
     mixer.unlock();
-    anyKey = true;
     const code = controls[event.code];
-    if (!code || screen === 1) return;
+    if (!code) return;
     released.delete(code);
     keys.add(code);
     game._keyboard(code, 1);
@@ -61,7 +58,7 @@ async function start() {
     click = true;
   });
   function unfocus() {
-    click = anyKey = false;
+    click = false;
     released.clear();
     keys.clear();
     game._unfocus();
@@ -70,7 +67,7 @@ async function start() {
   window.addEventListener('blur', unfocus);
   document.addEventListener('visibilitychange', () => {
     if (document.hidden) { unfocus(); mixer.suspend(); }
-    else if (screen > 1) mixer.unlock();
+    else mixer.resume();
   });
 
   // Original movement and animation counters assume 60 updates per second.
@@ -80,7 +77,7 @@ async function start() {
     pending += Math.min(3 * step, now - (previous ?? now));
     previous = now;
     while (pending >= step - 0.01) {
-      const next = game._frame(Math.round(elapsed), x, y, click, anyKey);
+      const next = game._frame(Math.round(elapsed), x, y, click);
       if (screen !== next) {
         screen = next;
         canvas.setAttribute('aria-label', 'Modern Pong — ' + screens[screen]);
@@ -91,7 +88,7 @@ async function start() {
         keys.delete(code);
       }
       released.clear();
-      click = anyKey = false;
+      click = false;
       pending -= step;
       elapsed += step;
     }
@@ -104,5 +101,5 @@ async function start() {
 
 start().catch(error => {
   console.error(error);
-  status.firstElementChild.textContent = 'Could not load Modern Pong. Check the game files and reload.';
+  document.querySelector('#error').textContent = 'Could not load Modern Pong. Check the game files and reload.';
 });

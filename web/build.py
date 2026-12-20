@@ -12,6 +12,8 @@ DIST = WEB / "dist"
 
 
 def convert(tab):
+    if tab.name == "Start_Screen.pde":
+        return ""
     source = tab.read_text(encoding="utf-8")
     source = re.sub(r"^import .*?;", "", source, flags=re.M)
     source = source.replace("final int ", "const int ")
@@ -23,17 +25,15 @@ def convert(tab):
     source = re.sub(r'("[^"\n]*"|//[^\n]*)|\b(\d+\.\d+)\b',
                     lambda m: m[1] or m[2] + "f", source)
     if tab.name == "Modern_Pong.pde":
-        source = source.replace("if (keyPressed == true)", "if (keyPressed || mousePressed)")
-        # Play the startup cue after the browser receives a gesture.
-        source = source.replace("Startup.trigger();", "")
-        source = source.replace("StartScreen ();", "StartScreen ();\n    if (keyPressed || mousePressed) Startup.trigger();")
+        # Skip the desktop intro and its audio asset. Keep the original line numbers.
+        start = source.index("////Start Screen")
+        menu = source.index("////Main Menu", start)
+        source = source[:start] + "\n" * source[start:menu].count("\n") + source[menu:]
+        source = re.sub(r"^ *Startup(?: = minim\.loadSample|\.trigger).*", "", source, flags=re.M)
         # Let the browser display Get Ready before the first resumed step.
         source = source.replace("delay(1000);", "")
     if tab.name == "Pause.pde":
         source = source.replace("Ppause = true;", "delay(1000);")
-    if tab.name == "Start_Screen.pde":
-        source = source.replace("Press Any Key To Continue", "Click or Press Any Key To Continue")
-        source = source.replace("textSize(75)", "textSize(54)")
     return f'#line 1 "{tab.name}"\n{source}\n'
 
 

@@ -1,6 +1,7 @@
 """Package a tested build using DEFLATE level 9 and verify every member."""
 from pathlib import Path
 from zipfile import ZIP_DEFLATED, ZipFile
+import argparse
 import json
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -24,9 +25,12 @@ def package(name, base, paths, prefix=""):
     print(f"Verified {target.name}: {len(entries)} files, {target.stat().st_size:,} bytes")
 
 
-project = [*ROOT.glob("*.pde"), ROOT / "README.md", ROOT / "docs/title-screen.png",
-           *(ROOT / "data").glob("*.*")]
-package("Modern_Pong-v1.1.zip", ROOT, project, "Modern_Pong/")
+parser = argparse.ArgumentParser(description=__doc__)
+parser.add_argument("--web-only", action="store_true", help="Leave the Processing ZIP untouched")
+if not parser.parse_args().web_only:
+    project = [*ROOT.glob("*.pde"), ROOT / "README.md", ROOT / "docs/title-screen.png",
+               *(ROOT / "data").glob("*.*")]
+    package("Modern_Pong-v1.1.zip", ROOT, project, "Modern_Pong/")
 site = [DIST / name for name in ("index.html", "assets.json", "browser.js", "graphics.js",
                                   "audio.js", "pong.mjs", "pong.wasm")]
 site.extend(DIST / "data" / name for name in json.loads((DIST / "assets.json").read_text()))

@@ -53,7 +53,7 @@ struct PImage {
 struct Processing {
     int width, height, mouseX, mouseY, now, resumeAt;
     int key, keyCode;
-    bool mousePressed, keyPressed;
+    bool mousePressed;
     int rectOrigin, weight, font, pixels, horizontal, vertical;
     Color ink = 0xffffffff, outline = 0;
 
@@ -118,7 +118,11 @@ struct Pong : Processing {
 static Pong game;
 
 extern "C" {
-EMSCRIPTEN_KEEPALIVE void setupGame() { game.setup(); }
+EMSCRIPTEN_KEEPALIVE void setupGame() {
+    game.setup();
+    game.textFont(game.RetroFont); // The desktop start screen normally sets this.
+    game.state = 2; // Main menu
+}
 EMSCRIPTEN_KEEPALIVE void keyboard(int key, bool down) {
     game.key = key;
     switch (key) {
@@ -136,13 +140,12 @@ EMSCRIPTEN_KEEPALIVE void unfocus() {
     game.mousePressed = false;
     if (game.state == 5 && game.time <= 0) game.pause = true;
 }
-EMSCRIPTEN_KEEPALIVE int frame(int now, int x, int y, bool click, bool anyKey) {
+EMSCRIPTEN_KEEPALIVE int frame(int now, int x, int y, bool click) {
     game.now = now;
     if (now >= game.resumeAt) {
         game.mouseX = x;
         game.mouseY = y;
         game.mousePressed = click;
-        game.keyPressed = anyKey;
         game.draw();
     }
     return game.pause && game.state == 5 ? 7 : game.state;
