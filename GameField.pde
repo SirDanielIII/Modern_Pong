@@ -8,7 +8,7 @@ void redrawGameField() {
   //Paddles
   colorMode(RGB);
   stroke(255);
-  strokeWeight(10);
+  strokeWeight(2 * padBorder);
   rectMode(CORNER);
   ////Player 1 (Left)
   fill(255, 50, 50);

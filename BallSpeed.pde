@@ -1,49 +1,49 @@
-void ballSpeed() {
-  //Sets Speeds Accordingly (Normal/God Mode)
-  if (pause == false) { //Do This If Game Isn't Paused
-    if (GodMode == true) {
-      if (pauseDirectX == false) ballSpeedX = -GXforward; 
-      if (pauseDirectX == true) ballSpeedX = GXforward; 
-      if (pauseDirectY == false) ballSpeedY = -GYdown;
-      if (pauseDirectY == true) ballSpeedY = GYdown;
+void resetPaddleStats() {
+  padSpeedl = padSpeedr = GodMode ? 30 : 10;
+  padHl = padHr = GodMode ? 90 : 100;
+}
 
-      if (Ldefencedone == true && Rdefencedone == true) { //Return To God Speed Once Speed Boost From Powerup Is Done
-        padSpeedl = 30;
-        padSpeedr = 30;
-        padHl = 90;
-        padHr = 90;
-      }
-    }
-    if (GodMode == false) {
-      if (pauseDirectX == false) ballSpeedX = -NXforward;
-      if (pauseDirectX == true) ballSpeedX = NXforward; 
-      if (pauseDirectY == false) ballSpeedY = -NYdown;
-      if (pauseDirectY == true) ballSpeedY = NYdown;
+void updateRally() {
+  int oldLeft = padLeftY, oldRight = padRightY;
+  int oldLeftEnd = padLeftY + padHl, oldRightEnd = padRightY + padHr;
 
-      if (Ldefencedone == true && Rdefencedone == true) { //Return To Normal Speed Once Speed Boost From Powerup Is Done
-        padSpeedl = 10;
-        padSpeedr = 10;
-        padHl = 100;
-        padHr = 100;
-      }
+  // Apply defence before movement so the visible paddles match their hitboxes.
+  resetPaddleStats();
+  CheatsPowerUps();
+  player1();
+  player2();
+  if (PowerUpsEnable) {
+    PowerBarL = max(450, PowerBarL - 0.25);
+    PowerBarR = max(450, PowerBarR - 0.25);
+  }
+
+  // Preserve the aim of the last shot even when changing modes while paused.
+  float speed = GodMode ? mag(GXforward, GYdown) : mag(NXforward, NYdown);
+  float scale = speed / mag(ballSpeedX, ballSpeedY);
+  ballSpeedX *= scale;
+  ballSpeedY *= scale;
+
+  // Move the ball and both paddle ends together. Limit relative travel to
+  // one pixel per step, including frames when defence changes paddle height.
+  int travel = max(abs(padLeftY - oldLeft), abs(padRightY - oldRight));
+  travel = max(travel, abs(padLeftY + padHl - oldLeftEnd), abs(padRightY + padHr - oldRightEnd));
+  int steps = ceil(speed) + travel;
+  boolean paddleHit = false, wallHit = false;
+  float radius = BALLdiam / 2.0;
+  for (int i = 1; i <= steps; i++) {
+    float t = (float)i / steps;
+    ballX += ballSpeedX / steps;
+    ballY = constrain(ballY + ballSpeedY / steps, radius, height - radius);
+    paddleHit |= bounceOffPaddle(padLeftX, lerp(oldLeft, padLeftY, t),
+      lerp(oldLeftEnd, padLeftY + padHl, t), 1);
+    paddleHit |= bounceOffPaddle(padRightX, lerp(oldRight, padRightY, t),
+      lerp(oldRightEnd, padRightY + padHr, t), -1);
+    // Resolve walls last so a paddle cannot aim a corner shot out of bounds.
+    if ((ballY == radius && ballSpeedY < 0) || (ballY == height - radius && ballSpeedY > 0)) {
+      ballSpeedY = -ballSpeedY;
+      wallHit = true;
     }
   }
-  //----------------------------------------------------------------------------------------------------------------------
-  if (pause == true) { //Stops Ball Movement If Game Is Paused
-    ballSpeedX = 0;
-    ballSpeedY = 0;
-  }
-  if (gStart == true) { //Random Ball Direction At Start
-    if (SX == 1) ballSpeedX = -ballSpeedX; //Left
-    if (SX == 2) ballSpeedX = +ballSpeedX; //Right
-    if (SY == 1) ballSpeedY = -ballSpeedY; //Up
-    if (SY == 2) ballSpeedY = +ballSpeedY; //Down
-    gStart = false;
-    //Resets xJustWon Variable
-    LeftJustWon = false;
-    RightJustWon = false;
-  }
-  //To Ensure The Ball Moves
-  ballX = ballX + ballSpeedX;
-  ballY = ballY + ballSpeedY;
+  if (paddleHit) Hit.trigger();
+  if (wallHit) HitSide.trigger();
 }

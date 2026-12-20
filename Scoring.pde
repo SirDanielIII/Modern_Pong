@@ -15,18 +15,11 @@ void Scoring () {
       fill(255, 50, 50);
       scoreMessages();
       fill(0);
-      ballX = 1380;
-      ballY = padRightY + padHl/2;
-      ballSpeedX = 0;
-      ballSpeedY = 0;
-      padSpeedl = 0;
-      padSpeedr = 0;
+      ballX = padRightX - padBorder - BALLdiam/2;
+      ballY = padRightY + padHr/2;
+      serveBall(-1);
       //Random Messages (Player 1)
       P1message = int(random(0, 23));
-      LeftJustWon = true;
-      if (LeftJustWon == true) {
-        gStart = true;
-      }
     }
   }
   //----------------------------------------------------------------------------------------------------------------------
@@ -36,24 +29,15 @@ void Scoring () {
     if (CurrentSong == 3) Boom.trigger();
     P2score+=1;
     P2text = true;
-    SX = 1;
-    SY = int(random(1, 2));
     if (P2text == true) {
       fill(50, 50, 255);
       scoreMessages();
       fill(0);
-      ballX = 220;
-      ballY = padLeftY + padHr/2;
-      ballSpeedX = 0;
-      ballSpeedY = 0;
-      padSpeedl = 0;
-      padSpeedr = 0;
+      ballX = padLeftX + padW + padBorder + BALLdiam/2;
+      ballY = padLeftY + padHl/2;
+      serveBall(1);
       //Random Messages (Player 2)
       P2message = int(random(0, 23));
-      RightJustWon = true;
-      if (RightJustWon == true) {
-        gStart = true;
-      }
     }
   }
   //----------------------------------------------------------------------------------------------------------------------

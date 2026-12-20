@@ -14,9 +14,6 @@ void pause() {
   fill(255);
   textSize(70);
   text("Paused", 800, 310);
-  //Stops Paddles From Moving
-  padSpeedl = 0;
-  padSpeedr = 0;
   //----------------------------------------------------------------------------------------------------------------------
   //Pause Menu Options  
   ////Return To Game
@@ -52,22 +49,6 @@ void pause() {
       if (mousePressed == true) {
         click.trigger();
         state = 3;
-        if (GodMode == false) {
-          if (pauseDirectX == false) ballSpeedX = -NXforward;
-          if (pauseDirectX == true) ballSpeedX = NXforward; 
-          if (pauseDirectY == false) ballSpeedY = -NYdown;
-          if (pauseDirectY == true) ballSpeedY = NYdown;
-          padSpeedl = 10;
-          padSpeedr = 10;
-        }
-        if (GodMode == true) {
-          if (pauseDirectX == false) ballSpeedX = -GXforward; 
-          if (pauseDirectX == true) ballSpeedX = GXforward; 
-          if (pauseDirectY == false) ballSpeedY = -GYdown;
-          if (pauseDirectY == true) ballSpeedY = GYdown;
-          padSpeedl = 25;
-          padSpeedr = 25;
-        }
       }
     }
     rect(625, 470, 975, 530);

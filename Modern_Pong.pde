@@ -72,8 +72,6 @@ int time = 3;
 
 ////Pausing
 boolean pause = false;
-boolean pauseDirectX; //This Boolean Is Used To Dictate Direction Of The Ball,
-boolean pauseDirectY; //And To Remember The Direction The Ball Was Heading Before I Pause The Game
 boolean Ppause = false; //Starting Timer After I Return To The Game From Pause
 int Pp = 0; //This Is The Timer Used For Returning Into The Game After Pause
 
@@ -89,9 +87,6 @@ boolean P2text = false; //Does The Player 2 Message Show Up?
 ////2 Second Loop Timer --> +1 x 60 = 1 Second
 int P1i = 0;
 int P2i = 0;
-//////To Put The Ball In The Right Place After A Point
-boolean LeftJustWon = false;
-boolean RightJustWon = false;
 
 ////Deciding Which Player Wins
 boolean P1win = false;
@@ -103,14 +98,15 @@ int padLeftY = 450;
 int padRightX = 1400;
 int padRightY = 450;
 int padW = 20;
+final int padBorder = 5; // Half of the outline extends beyond the rectangle.
 int padHl = 100;
 int padHr = 100;
 int padSpeedl = 10;
 int padSpeedr = 10;
 
 //Ball Setup
-int ballX = 800;
-int ballY = 450;
+float ballX = 800;
+float ballY = 450;
 int BALLdiam = 40;
 //////Normal Ball Speed
 int NXforward = 14;
@@ -118,13 +114,8 @@ int NYdown = 7;
 ////God Mode Ball Speed
 int GXforward = 26;
 int GYdown = 13;
-//////Ball Speed Control (To Make Sure It's Always Moving)
-int ballSpeedX;
-int ballSpeedY;
-//////Game Start Ball Speed
-boolean gStart = true; //Dictates Whether or Not Ball Casting Is Random
-int SX = int(random(1, 2)); //Positive/Negative X Speed
-int SY = int(random(1, 2)); //Positive/Negative Y Speed
+float ballSpeedX = NXforward;
+float ballSpeedY = NYdown;
 
 //Cheats/Power Ups/God Mode
 boolean cheat = true; //Allows A Cheat To Be Used Once In A Game
@@ -204,10 +195,6 @@ void setup() {
 }
 //----------------------------------------------------------------------------------------------------------------------
 void draw() {
-  //Paddle Movement
-  player1();
-  player2();
-
   //Screen States
   ////Start Screen
   if (state == 1) {
@@ -239,33 +226,19 @@ void draw() {
   ////Playing The Game
   if (state == 5) {
     if (P1text == false && P2text == false) { //If There's No Score Message Do This
+      if (time > 0) time = duration - (millis() - timer)/1000;
+      if (time <= 0 && !pause) updateRally();
+
       redrawGameField(); //Drawing The Field
       castNewBall(); //Cast The Ball
       battleUI(); //Battle UI Template Overlay
 
       //Timer To Start Game
       if (time > 0) { //Doesn't Let Anything Run When Timer Is Still Counting Down
-        time = duration - (millis() - timer)/1000; //3 Second Timer
         fill(255);
         textSize(150);
         textAlign(CENTER, CENTER);
         text(time, 800, 200); //Shows Countdown On Screen
-        //To Make Sure You Can't Move
-        padSpeedl = 0;
-        padSpeedr = 0;
-      }
-      if (time <= 0) { //Do This After 3 Second Timer
-        ballSpeed();
-        //Cheat Section
-        if (pause == false) {
-          CheatsPowerUps();
-          ////Power Bar Gradually Increases
-          if (PowerUpsEnable == true) { //Disables Powerup Bar Charging When Powerups Are Disabled
-            if (PowerBarL != 450) PowerBarL-=0.25;
-            if (PowerBarR != 450) PowerBarR-=0.25;
-          }
-        }
-        bounceBall();
       }
       soundtrack();
     }

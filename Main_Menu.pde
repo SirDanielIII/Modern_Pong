@@ -52,10 +52,12 @@ void MainMenu () {
       P1score = 0;
       P2score = 0;
       click.trigger();
+      resetPaddleStats();
       padLeftY = height/2;
       padRightY = height/2;
       ballX = width/2;
       ballY = height/2;
+      serveBall(random(1) < 0.5 ? -1 : 1);
       duration = 3;
       time = 3;
       P1text = false;
@@ -76,9 +78,6 @@ void MainMenu () {
 
   //Options
   text("Settings", 350, 750);
-
-  //Resets Random Direction At Start
-  gStart = true;
 
   if (state == 5) clear();
 }

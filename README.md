@@ -1,4 +1,4 @@
-# Modern Pong v1.01
+# Modern Pong v1.1
 
 Two players share one keyboard. Get the ball past your opponent's paddle to score. **First to 7 wins.**
 
@@ -23,7 +23,7 @@ Daniel Zhuo (Sir Daniel III) built Modern Pong in Processing for Grade 10 Introd
 | Attack | D | ← |
 | Defend | A | → |
 
-Hit the ball with the top half of your paddle to send it upward or the bottom half to send it downward.
+Hit near the centre of your paddle for a straight return. Aim closer to the top or bottom for a steeper shot. A ball that lands on the narrow top or bottom edge bounces vertically and can still get past you.
 
 Press **Space** to pause. Use the mouse to select **Return To Game**, view the controls, change settings or quit to the main menu.
 
