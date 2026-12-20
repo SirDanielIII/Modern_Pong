@@ -40,7 +40,8 @@ public class CollisionTest extends Modern_Pong {
 
   // Draw the game loop without graphics or music.
   public void redrawGameField() {}
-  public void castNewBall() {}
+  int ballDraws;
+  public void castNewBall() { ballDraws++; }
   public void battleUI() {}
   public void soundtrack() {}
   public void pause() {}
@@ -119,12 +120,15 @@ public class CollisionTest extends Modern_Pong {
 
   void match(int side) {
     setShot(side > 0 ? 130 : 1470, 200, -side, 0);
+    ballDraws = 0;
     draw();
     check(point.count == 1 && P1score + P2score == 1 && ballSpeedX*side > 0, "score and serve");
     float start = ballX;
     for (int i=0; i<89; i++) draw();
     check(ballX == start && point.count == 1, "score delay");
+    check(ballDraws == 0, "ball hidden throughout the score message");
     draw();
+    check(ballDraws == 1, "ball visible on the first frame after scoring");
     check((ballX-start)*side > 0 && paddle.count == 0, "serve leaves paddle");
 
     pause = true;

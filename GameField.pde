@@ -1,7 +1,7 @@
 void drawCourt(boolean resuming) {
   textAlign(CENTER, CENTER);
   redrawGameField();
-  castNewBall();
+  if (scoreFramesLeft == 0) castNewBall();
   battleUI();
   textAlign(CENTER, CENTER);
   if (resuming) {
