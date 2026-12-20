@@ -1,8 +1,9 @@
 void drawCourt(boolean resuming) {
   textAlign(CENTER, CENTER);
   redrawGameField();
-  if (scoreFramesLeft == 0) castNewBall();
   battleUI();
+  // Keep the outgoing ball visible as it crosses the power bars.
+  if (ballOnScreen()) castNewBall();
   textAlign(CENTER, CENTER);
   if (resuming) {
     fill(255);

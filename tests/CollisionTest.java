@@ -119,16 +119,28 @@ public class CollisionTest extends Modern_Pong {
   }
 
   void match(int side) {
-    setShot(side > 0 ? 130 : 1470, 200, -side, 0);
+    setShot(side > 0 ? 130 : 1470, 200, -2*side, 1);
     ballDraws = 0;
     draw();
-    check(point.count == 1 && P1score + P2score == 1 && ballSpeedX*side > 0, "score and serve");
+    check(point.count == 1 && P1score + P2score == 1 && ballSpeedX*side < 0, "score without reversing");
+    check(ballDraws == 1, "scored ball still visible");
+    float x = ballX, y = ballY, vx = ballSpeedX, vy = ballSpeedY;
+    for (int i=1; i<=89; i++) {
+      int previousDraws = ballDraws;
+      draw();
+      float expectedX = x + i*vx;
+      boolean visible = expectedX > -20 && expectedX < width + 20;
+      check(ballDraws == previousDraws + (visible ? 1 : 0), "exit visibility and hidden next serve");
+      if (visible) {
+        check(abs(ballX - expectedX) < 0.01 && abs(ballY - (y + i*vy)) < 0.01, "exit trajectory");
+      }
+    }
     float start = ballX;
-    for (int i=0; i<89; i++) draw();
-    check(ballX == start && point.count == 1, "score delay");
-    check(ballDraws == 0, "ball hidden throughout the score message");
+    check(point.count == 1 && P1score + P2score == 1 && ballSpeedX*side > 0, "one goal and one serve");
+    check(start == (side > 0 ? 225 : 1375), "serve position");
+    int exitDraws = ballDraws;
     draw();
-    check(ballDraws == 1, "ball visible on the first frame after scoring");
+    check(ballDraws == exitDraws + 1, "ball visible on the first frame after scoring");
     check((ballX-start)*side > 0 && paddle.count == 0, "serve leaves paddle");
 
     pause = true;
@@ -145,7 +157,9 @@ public class CollisionTest extends Modern_Pong {
     ballSpeedX = -side * abs(ballSpeedX);
     ballX = side == 1 ? 120 : 1480;
     draw();
-    check(state == 6 && (side == 1 ? P2win : P1win), "match point");
+    check(state == 5 && (side == 1 ? P2win : P1win), "winning shot exits before Game Over");
+    for (int i = 0; i < 20 && state == 5; i++) draw();
+    check(state == 6 && !ballOnScreen() && point.count == 2, "Game Over after exit");
   }
 
   void powerUps() {

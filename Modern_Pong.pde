@@ -226,7 +226,9 @@ void draw() {
   ////Playing The Game
   if (state == 5) {
     if (keys[4]) pause = true;
-    if (!pause && scoreFramesLeft == 0) {
+    if (!pause && scoreFramesLeft > 0) {
+      finishShot();
+    } else if (!pause) {
       if (time > 0) time = duration - (millis() - timer)/1000;
       if (time <= 0) {
         updateRally();
@@ -239,10 +241,7 @@ void draw() {
     drawCourt(false);
     if (!pause && scoreFramesLeft > 0) {
       scoreFramesLeft--;
-      if (scoreFramesLeft == 0) {
-        P1text = false;
-        P2text = false;
-      }
+      if (scoreFramesLeft == 0) prepareNextServe();
     }
     //For Returning Back Into The Game
     if (Ppause == true) {
